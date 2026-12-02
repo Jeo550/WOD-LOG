@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOD 기록하기 | WOD LOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단 메뉴 (메인 페이지와 동일) -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">WOD<span>LOG</span></a>
+      <nav class="nav">
+        <a href="index.html">홈</a>
+        <a href="record.html" class="active">기록하기</a>
+        <a href="history.html">성장 기록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container narrow">
+      <h1 class="page-title">오늘의 WOD 기록하기</h1>
+      <p class="page-desc">운동을 마쳤다면 결과를 입력하고 저장하세요.</p>
+
+      <!-- 기록 입력 폼 (저장 기능은 script.js에서 처리) -->
+      <form id="wod-form" class="form-box">
+        <div class="form-row">
+          <label for="date">날짜</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="form-row">
+          <label for="wod-name">WOD 이름</label>
+          <input type="text" id="wod-name" placeholder="예: Fran, Murph, 백스쿼트 5RM" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="weight">무게 (kg)</label>
+            <input type="number" id="weight" min="0" step="0.5" placeholder="예: 60">
+          </div>
+          <div class="form-row">
+            <label for="time">시간 (분)</label>
+            <input type="number" id="time" min="0" step="0.1" placeholder="예: 7.5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="memo">메모</label>
+          <textarea id="memo" rows="4" placeholder="컨디션, 스케일 여부, 느낀 점 등을 자유롭게 적어 주세요."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">기록 저장하기</button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+
+      <p class="page-link"><a href="history.html">저장한 기록 보러 가기 →</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-logo">WOD<span>LOG</span></p>
+      <p>오픈소스개발과 활용 팀 프로젝트 · 정주환 · 박주형 · 배민송 · 박성윤</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

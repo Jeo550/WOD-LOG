@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>성장 기록 | WOD LOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단 메뉴 (메인 페이지와 동일) -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">WOD<span>LOG</span></a>
+      <nav class="nav">
+        <a href="index.html">홈</a>
+        <a href="record.html">기록하기</a>
+        <a href="history.html" class="active">성장 기록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <h1 class="page-title">나의 성장 기록</h1>
+      <p class="page-desc">WOD를 골라서 무게와 시간이 어떻게 변했는지 확인해 보세요.</p>
+
+      <!-- 그래프 영역 (그래프 그리기는 script.js + Chart.js에서 처리) -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>성장 그래프</h2>
+          <select id="wod-filter" aria-label="WOD 선택">
+            <option value="">전체 WOD</option>
+          </select>
+        </div>
+        <div class="chart-box">
+          <canvas id="growth-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- 기록 표 -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>전체 기록</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="record-table">
+            <thead>
+              <tr>
+                <th>날짜</th>
+                <th>WOD 이름</th>
+                <th>무게 (kg)</th>
+                <th>시간 (분)</th>
+                <th>메모</th>
+                <th>삭제</th>
+              </tr>
+            </thead>
+            <tbody id="record-body">
+              <!-- script.js가 기록을 여기에 채워 넣습니다 -->
+            </tbody>
+          </table>
+        </div>
+        <p id="empty-message" class="empty-message">
+          아직 기록이 없어요. <a href="record.html">첫 WOD를 기록해 보세요 →</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-logo">WOD<span>LOG</span></p>
+      <p>오픈소스개발과 활용 팀 프로젝트 · 정주환 · 박주형 · 배민송 · 박성윤</p>
+    </div>
+  </footer>
+
+  <!-- 그래프 라이브러리 Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
